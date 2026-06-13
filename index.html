@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CertiFlow | Smart Certificate Issuance & Monitoring System</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="CertiFlow is a centralized, secure government portal for certificate application management, real-time monitoring, demand forecasting, and citizen service delivery.">
+  <link rel="stylesheet" href="/src/styles.css">
+  <!-- Chart.js CDN for Admin Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Sticky Government Portal Header -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="emblem-logo-section">
+        <img src="/src/assets/emblem.svg" alt="Government Emblem" class="gov-emblem" id="header-emblem">
+        <div class="logo-text-group">
+          <span class="gov-portal-tag">Digital Governance Portal</span>
+          <a href="#/" class="app-logo" id="logo-link">
+            Certi<span>Flow</span>
+          </a>
+        </div>
+      </div>
+      
+      <nav class="main-nav" id="main-nav-menu">
+        <a href="#/" class="nav-link active" data-route="home">Home</a>
+        <a href="#/about" class="nav-link" data-route="about">About</a>
+        <a href="#/services" class="nav-link" data-route="services">Services</a>
+        <a href="#/contact" class="nav-link" data-route="contact">Contact</a>
+      </nav>
+
+      <div class="header-auth-buttons" id="header-auth-actions">
+        <!-- Swapped dynamically based on Auth State -->
+        <a href="#/citizen-auth" class="btn btn-secondary" id="nav-btn-citizen">
+          <i data-lucide="user"></i> Citizen Login
+        </a>
+        <a href="#/admin-login" class="btn btn-outline-teal" id="nav-btn-admin" style="color: #ffffff; border-color: rgba(255,255,255,0.4)">
+          <i data-lucide="shield-check"></i> Admin Login
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Router view port where views will render -->
+  <main id="app-viewport" class="animate-fade-in"></main>
+
+  <!-- Sticky/Formal Government Footer -->
+  <footer class="main-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#/" class="footer-logo">
+          <img src="/src/assets/emblem.svg" alt="Government Emblem" class="gov-emblem" style="width: 36px; height: 36px;">
+          <span class="footer-logo-text">Certi<span>Flow</span></span>
+        </a>
+        <p class="footer-desc">
+          A centralized governance platform committed to delivering transparent, efficient, and technology-driven certificate services for citizens and administrators.
+        </p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-icon"><i data-lucide="facebook"></i></a>
+          <a href="#" class="footer-social-icon"><i data-lucide="twitter"></i></a>
+          <a href="#" class="footer-social-icon"><i data-lucide="instagram"></i></a>
+          <a href="#" class="footer-social-icon"><i data-lucide="youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#/" class="footer-link">Home</a></li>
+          <li><a href="#/about" class="footer-link">About Us</a></li>
+          <li><a href="#/services" class="footer-link">Services</a></li>
+          <li><a href="#/citizen-auth" class="footer-link">Citizen Portal</a></li>
+          <li><a href="#/admin-login" class="footer-link">Admin Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">Help Center</a></li>
+          <li><a href="#" class="footer-link">FAQs</a></li>
+          <li><a href="#" class="footer-link">Privacy Policy</a></li>
+          <li><a href="#" class="footer-link">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-item">
+          <i data-lucide="map-pin"></i>
+          <span>Collectorate, Visakhapatnam,<br>Andhra Pradesh - 530002</span>
+        </div>
+        <div class="footer-contact-item">
+          <i data-lucide="phone"></i>
+          <span>0891-1234567</span>
+        </div>
+        <div class="footer-contact-item">
+          <i data-lucide="mail"></i>
+          <span>support@certiflow.ap.gov.in</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Government of Andhra Pradesh. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <a href="#" class="footer-link">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Entry Script -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
