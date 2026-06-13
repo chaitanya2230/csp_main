@@ -1,8 +1,9 @@
 import { getApplicationsByUser, addApplication } from '../utils/db';
 
 export function renderCitizenDashboard(container, auth, user, onLogout) {
-  let activeTab = 'dashboard'; // 'dashboard' or 'new-app' or 'track' or 'profile'
+  let activeTab = 'dashboard'; // 'dashboard', 'new-app', 'track', 'documents', 'profile'
   let selectedAppId = null;
+  let openFolders = new Set(['income']); // Track which folders are open
 
   function render() {
     const apps = getApplicationsByUser(user.email);
@@ -32,6 +33,10 @@ export function renderCitizenDashboard(container, auth, user, onLogout) {
             
             <a class="sidebar-item ${activeTab === 'track' ? 'active' : ''}" id="side-track">
               <i data-lucide="map-pin"></i> Track Status
+            </a>
+            
+            <a class="sidebar-item ${activeTab === 'documents' ? 'active' : ''}" id="side-documents">
+              <i data-lucide="folder-open"></i> My Documents
             </a>
             
             <a class="sidebar-item ${activeTab === 'profile' ? 'active' : ''}" id="side-profile">
@@ -161,6 +166,95 @@ export function renderCitizenDashboard(container, auth, user, onLogout) {
                 </tbody>
               </table>
             `}
+          </div>
+        </div>
+
+        <!-- Document Folders Quick Preview -->
+        <div class="dashboard-card animate-fade-in-up" style="margin-top: 1.5rem;">
+          <div class="card-header" style="border-bottom: 1px solid #e2e8f0; padding-bottom: 0.75rem;">
+            <h3 style="display:flex; align-items:center; gap:0.5rem;">
+              <i data-lucide="folder-open" style="color:var(--accent-teal);"></i> Document Requirement Folders
+            </h3>
+            <button class="btn btn-outline-teal btn-sm" id="btn-goto-docs" style="font-size:0.8rem;">
+              <i data-lucide="external-link"></i> View All
+            </button>
+          </div>
+
+          <style>
+            .doc-folder-row { display: flex; gap: 1rem; padding: 1rem 0 0.5rem 0; overflow-x: auto; flex-wrap: nowrap; }
+            .doc-folder-card {
+              flex-shrink: 0;
+              width: 170px;
+              background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+              border: 1px solid #fcd34d;
+              border-radius: 10px;
+              padding: 0.85rem 1rem;
+              cursor: pointer;
+              transition: all 0.2s ease;
+              display: flex;
+              flex-direction: column;
+              gap: 0.4rem;
+              position: relative;
+              overflow: hidden;
+            }
+            .doc-folder-card::before {
+              content: '';
+              position: absolute;
+              top: -6px;
+              left: 12px;
+              width: 50px;
+              height: 12px;
+              background-color: #fbbf24;
+              border-radius: 4px 4px 0 0;
+            }
+            .doc-folder-card:hover {
+              transform: translateY(-3px);
+              box-shadow: 0 8px 20px rgba(251, 191, 36, 0.25);
+              border-color: #f59e0b;
+            }
+            .doc-folder-card.folder-teal {
+              background: linear-gradient(145deg, #f0fdfa 0%, #ccfbf1 100%);
+              border-color: #6ee7b7;
+            }
+            .doc-folder-card.folder-teal::before { background-color: #10b981; }
+            .doc-folder-card.folder-teal:hover { box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25); border-color: #10b981; }
+            .doc-folder-card.folder-blue {
+              background: linear-gradient(145deg, #eff6ff 0%, #dbeafe 100%);
+              border-color: #93c5fd;
+            }
+            .doc-folder-card.folder-blue::before { background-color: #3b82f6; }
+            .doc-folder-card.folder-blue:hover { box-shadow: 0 8px 20px rgba(59, 130, 246, 0.2); border-color: #3b82f6; }
+            .doc-folder-card.folder-purple {
+              background: linear-gradient(145deg, #faf5ff 0%, #ede9fe 100%);
+              border-color: #c4b5fd;
+            }
+            .doc-folder-card.folder-purple::before { background-color: #8b5cf6; }
+            .doc-folder-card.folder-purple:hover { box-shadow: 0 8px 20px rgba(139, 92, 246, 0.2); border-color: #8b5cf6; }
+            .doc-folder-title { font-weight: 700; font-size: 0.8rem; color: var(--primary-navy); margin-top: 0.25rem; }
+            .doc-folder-count { font-size: 0.72rem; color: var(--text-muted); }
+          </style>
+
+          <div class="doc-folder-row">
+            <div class="doc-folder-card" onclick="document.getElementById('side-documents').click()">
+              <i data-lucide="folder" style="color:#f59e0b; width:28px; height:28px;"></i>
+              <span class="doc-folder-title">Income Certificate</span>
+              <span class="doc-folder-count">4 required documents</span>
+            </div>
+            <div class="doc-folder-card folder-teal" onclick="document.getElementById('side-documents').click()">
+              <i data-lucide="folder" style="color:#10b981; width:28px; height:28px;"></i>
+              <span class="doc-folder-title">Caste Certificate</span>
+              <span class="doc-folder-count">4 required documents</span>
+            </div>
+            <div class="doc-folder-card folder-blue" onclick="document.getElementById('side-documents').click()">
+              <i data-lucide="folder" style="color:#3b82f6; width:28px; height:28px;"></i>
+              <span class="doc-folder-title">Residence Certificate</span>
+              <span class="doc-folder-count">4 required documents</span>
+            </div>
+            <div class="doc-folder-card folder-purple" onclick="document.getElementById('side-documents').click()">
+              <i data-lucide="folder" style="color:#8b5cf6; width:28px; height:28px;"></i>
+              <span class="doc-folder-title">Birth Certificate</span>
+              <span class="doc-folder-count">4 required documents</span>
+            </div>
           </div>
         </div>
       `;
@@ -326,9 +420,17 @@ export function renderCitizenDashboard(container, auth, user, onLogout) {
                   </div>
 
                   ${activeApp.remarks ? `
-                    <div style="margin-top: 1.5rem; padding: 1rem; border-radius: 6px; background-color: var(--accent-teal-glow); border-left: 4px solid var(--accent-teal);">
-                      <p style="font-size:0.8rem; font-weight:700; color:var(--primary-navy);">Official remarks:</p>
-                      <p style="font-size:0.85rem; color:var(--text-dark); margin-top:0.25rem;">${activeApp.remarks}</p>
+                    <div style="margin-top: 1.5rem; padding: 1rem; border-radius: 6px; ${
+                      activeApp.status === 'Rejected'
+                        ? 'background-color: rgba(239, 68, 68, 0.08); border-left: 4px solid #ef4444;'
+                        : 'background-color: var(--accent-teal-glow); border-left: 4px solid var(--accent-teal);'
+                    }">
+                      <p style="font-size:0.8rem; font-weight:700; color: ${
+                        activeApp.status === 'Rejected' ? '#b91c1c' : 'var(--primary-navy)'
+                      };">${activeApp.status === 'Rejected' ? 'Rejection Reason / Remarks:' : 'Official remarks:'}</p>
+                      <p style="font-size:0.85rem; color: ${
+                        activeApp.status === 'Rejected' ? '#ef4444' : 'var(--text-dark)'
+                      }; margin-top:0.25rem;">${activeApp.remarks}</p>
                     </div>
                   ` : ''}
 
@@ -351,6 +453,8 @@ export function renderCitizenDashboard(container, auth, user, onLogout) {
           </div>
         </div>
       `;
+    } else if (activeTab === 'documents') {
+      return renderDocumentsTab();
     } else {
       // Profile Tab
       return `
@@ -401,6 +505,221 @@ export function renderCitizenDashboard(container, auth, user, onLogout) {
         </div>
       `;
     }
+  }
+
+  function renderDocumentsTab() {
+    const folders = [
+      {
+        id: 'income',
+        title: 'Income Certificate',
+        color: '#f59e0b',
+        bgFrom: '#fffbeb',
+        bgTo: '#fef3c7',
+        border: '#fcd34d',
+        tabColor: '#f59e0b',
+        note: 'Required to prove annual household income for subsidy, scholarship, or welfare schemes.',
+        docs: [
+          { name: 'Application Form', note: 'Duly filled & signed by applicant', required: true },
+          { name: 'Aadhaar Card Copy', note: 'Self-attested photocopy of original', required: true },
+          { name: 'Ration Card / Voter Card', note: 'Any one valid government-issued ID', required: true },
+          { name: 'Salary Slip / IT Returns', note: 'Last 3 months or last assessment year', required: true },
+          { name: 'Employer Certificate (if salaried)', note: 'From employer on letterhead', required: false },
+          { name: 'Bank Statement', note: 'Last 6 months (optional but recommended)', required: false },
+        ]
+      },
+      {
+        id: 'caste',
+        title: 'Caste Certificate',
+        color: '#10b981',
+        bgFrom: '#f0fdfa',
+        bgTo: '#ccfbf1',
+        border: '#6ee7b7',
+        tabColor: '#10b981',
+        note: 'Certifies community/caste of applicant for reservations and government schemes.',
+        docs: [
+          { name: 'Application Form', note: 'Duly filled with caste details', required: true },
+          { name: 'Aadhaar Card Copy', note: 'Self-attested photocopy of original', required: true },
+          { name: 'School TC / Certificate', note: 'With caste mentioned by the institution', required: true },
+          { name: "Parents' Caste Certificate", note: 'Or revenue records showing caste', required: true },
+          { name: 'Birth Certificate', note: 'To verify date of birth if TC unavailable', required: false },
+          { name: 'Affidavit / Declaration', note: 'Sworn statement before notary', required: false },
+        ]
+      },
+      {
+        id: 'residence',
+        title: 'Residence Certificate',
+        color: '#3b82f6',
+        bgFrom: '#eff6ff',
+        bgTo: '#dbeafe',
+        border: '#93c5fd',
+        tabColor: '#3b82f6',
+        note: 'Verifies that the applicant is a bonafide resident of the specified address for the stated years.',
+        docs: [
+          { name: 'Application Form', note: 'With address and duration of stay', required: true },
+          { name: 'Aadhaar Card Copy', note: 'With current address as matching proof', required: true },
+          { name: 'Electricity Bill / Gas Bill', note: 'Current month utility bill at the address', required: true },
+          { name: 'Property Tax Receipt', note: 'Municipal tax payment proof', required: true },
+          { name: 'Tenancy / Rental Agreement', note: 'If renting — notarized agreement', required: false },
+          { name: 'Voter ID Card', note: 'With same address for added proof', required: false },
+        ]
+      },
+      {
+        id: 'birth',
+        title: 'Birth Certificate',
+        color: '#8b5cf6',
+        bgFrom: '#faf5ff',
+        bgTo: '#ede9fe',
+        border: '#c4b5fd',
+        tabColor: '#8b5cf6',
+        note: 'Official record of birth date and place. Required for school admissions, passport, and legal matters.',
+        docs: [
+          { name: 'Hospital Discharge Summary', note: 'Issued by hospital at time of birth', required: true },
+          { name: 'Application Form', note: 'Filled by parents or legal guardian', required: true },
+          { name: "Father's Aadhaar Card", note: 'Self-attested photocopy', required: true },
+          { name: "Mother's Aadhaar Card", note: 'Self-attested photocopy', required: true },
+          { name: 'Parental Declaration / Affidavit', note: 'Notarized if birth not registered at birth', required: false },
+          { name: 'Marriage Certificate of Parents', note: 'May be required in some cases', required: false },
+        ]
+      },
+    ];
+
+    return `
+      <style>
+        .doc-tab-main { display: flex; flex-direction: column; gap: 1.5rem; }
+        .doc-folder-full {
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-radius: 12px;
+          overflow: hidden;
+          box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+          transition: box-shadow 0.2s ease;
+        }
+        .doc-folder-full:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+        .doc-folder-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 1rem 1.5rem;
+          cursor: pointer;
+          user-select: none;
+          transition: background 0.2s ease;
+        }
+        .doc-folder-header:hover { background-color: #f8fafc; }
+        .doc-folder-header-left { display: flex; align-items: center; gap: 0.75rem; }
+        .doc-folder-icon-wrap {
+          width: 40px;
+          height: 40px;
+          border-radius: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .doc-folder-meta { display: flex; flex-direction: column; }
+        .doc-folder-name { font-weight: 700; font-size: 1rem; color: var(--primary-navy); }
+        .doc-folder-subtitle { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.1rem; }
+        .doc-folder-chevron { transition: transform 0.25s ease; color: #94a3b8; }
+        .doc-folder-chevron.open { transform: rotate(180deg); }
+        .doc-folder-body {
+          border-top: 1px solid #e2e8f0;
+          padding: 1.25rem 1.5rem 1.5rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+          background-color: #fafafa;
+        }
+        .doc-note-box {
+          padding: 0.6rem 0.85rem;
+          border-radius: 6px;
+          font-size: 0.8rem;
+          color: #475569;
+          background-color: #f1f5f9;
+          border-left: 3px solid #cbd5e1;
+          margin-bottom: 0.25rem;
+        }
+        .doc-item {
+          display: flex;
+          align-items: flex-start;
+          gap: 0.75rem;
+          padding: 0.65rem 0.85rem;
+          border-radius: 8px;
+          background-color: #ffffff;
+          border: 1px solid #e2e8f0;
+          transition: all 0.15s ease;
+        }
+        .doc-item:hover { border-color: #94a3b8; background-color: #f8fafc; }
+        .doc-item-check {
+          width: 20px;
+          height: 20px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 0.65rem;
+          font-weight: 800;
+          flex-shrink: 0;
+          margin-top: 1px;
+        }
+        .doc-item-info { display: flex; flex-direction: column; gap: 0.1rem; }
+        .doc-item-name { font-weight: 600; font-size: 0.85rem; color: var(--primary-navy); }
+        .doc-item-note { font-size: 0.75rem; color: var(--text-muted); }
+        .doc-optional-badge {
+          margin-left: auto;
+          flex-shrink: 0;
+          font-size: 0.65rem;
+          font-weight: 700;
+          padding: 0.15rem 0.45rem;
+          border-radius: 50px;
+          background-color: #f1f5f9;
+          color: #94a3b8;
+          border: 1px solid #cbd5e1;
+          align-self: center;
+        }
+      </style>
+
+      <div class="dashboard-header">
+        <div class="dashboard-title-group">
+          <h1>Document Requirement Folders</h1>
+          <p>Reference guide listing all documents required for each certificate type. Click a folder to expand.</p>
+        </div>
+      </div>
+
+      <div class="doc-tab-main">
+        ${folders.map(folder => `
+          <div class="doc-folder-full">
+            <div class="doc-folder-header" id="folder-toggle-${folder.id}">
+              <div class="doc-folder-header-left">
+                <div class="doc-folder-icon-wrap" style="background: linear-gradient(135deg, ${folder.bgFrom}, ${folder.bgTo}); border: 1px solid ${folder.border};">
+                  <i data-lucide="folder-open" style="color: ${folder.color}; width:20px; height:20px;"></i>
+                </div>
+                <div class="doc-folder-meta">
+                  <span class="doc-folder-name">${folder.title}</span>
+                  <span class="doc-folder-subtitle">${folder.docs.filter(d => d.required).length} required · ${folder.docs.filter(d => !d.required).length} optional</span>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" class="doc-folder-chevron open" style="width:18px; height:18px;"></i>
+            </div>
+
+            <div class="doc-folder-body" id="folder-body-${folder.id}">
+              <p class="doc-note-box"><strong>ℹ️ Purpose:</strong> ${folder.note}</p>
+              ${folder.docs.map(doc => `
+                <div class="doc-item">
+                  <div class="doc-item-check" style="background-color: ${
+                    doc.required ? `${folder.color}1a` : '#f1f5f9'
+                  }; color: ${doc.required ? folder.color : '#94a3b8'}; border: 1.5px solid ${doc.required ? folder.color : '#cbd5e1'};">
+                    ${doc.required ? '✓' : '○'}
+                  </div>
+                  <div class="doc-item-info">
+                    <span class="doc-item-name">${doc.name}</span>
+                    <span class="doc-item-note">${doc.note}</span>
+                  </div>
+                  ${!doc.required ? '<span class="doc-optional-badge">Optional</span>' : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
   }
 
   function renderTimelineStepper(app) {
@@ -458,10 +777,28 @@ export function renderCitizenDashboard(container, auth, user, onLogout) {
     document.getElementById('side-db')?.addEventListener('click', () => { activeTab = 'dashboard'; render(); });
     document.getElementById('side-new-app')?.addEventListener('click', () => { activeTab = 'new-app'; render(); });
     document.getElementById('side-track')?.addEventListener('click', () => { activeTab = 'track'; render(); });
+    document.getElementById('side-documents')?.addEventListener('click', () => { activeTab = 'documents'; render(); });
     document.getElementById('side-profile')?.addEventListener('click', () => { activeTab = 'profile'; render(); });
     document.getElementById('side-logout')?.addEventListener('click', () => onLogout());
     document.getElementById('btn-quick-apply')?.addEventListener('click', () => { activeTab = 'new-app'; render(); });
     document.getElementById('btn-cancel-apply')?.addEventListener('click', () => { activeTab = 'dashboard'; render(); });
+    document.getElementById('btn-goto-docs')?.addEventListener('click', () => { activeTab = 'documents'; render(); });
+
+    // Folder toggle accordion
+    ['income','caste','residence','birth'].forEach(id => {
+      const toggle = document.getElementById(`folder-toggle-${id}`);
+      const body = document.getElementById(`folder-body-${id}`);
+      const chevron = toggle?.querySelector('.doc-folder-chevron');
+      if (toggle && body) {
+        toggle.addEventListener('click', () => {
+          const isOpen = body.style.display !== 'none';
+          body.style.display = isOpen ? 'none' : 'flex';
+          if (chevron) {
+            chevron.classList.toggle('open', !isOpen);
+          }
+        });
+      }
+    });
 
     // Track Button inside Table
     document.querySelectorAll('.btn-track-app').forEach(btn => {

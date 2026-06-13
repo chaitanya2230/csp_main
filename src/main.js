@@ -28,8 +28,10 @@ const adminEmails = ["admin@certiflow.com"];
 let currentUser = null;
 let userRole = null; // 'citizen' or 'admin'
 
-// Initialize Mock Database
-initializeDB();
+// Initialize Mock Database and trigger router once loaded
+initializeDB().then(() => {
+  router();
+});
 
 // Router DOM Viewport
 const viewport = document.getElementById('app-viewport');

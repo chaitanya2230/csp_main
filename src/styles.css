@@ -1453,7 +1453,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (max-width: 768px) {
-  .grid-cols-2, .grid-cols-3 { grid-template-columns: 1fr; }
+  .grid-cols-2, .grid-cols-3, .grid-cols-4 { grid-template-columns: 1fr !important; }
   .subfeature-grid { grid-template-columns: 1fr; }
   .main-nav { display: none; } /* Mobile menu simplified */
   .hero-section { padding: 4rem 0; text-align: center; }
@@ -1465,4 +1465,37 @@ h1, h2, h3, h4, h5, h6 {
   .dashboard-sidebar { width: 100%; border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
   .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
   .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+}
+
+/* Premium Custom Styles for Google Translate Element Dropdown */
+#google_translate_element {
+  display: inline-block;
+  vertical-align: middle;
+}
+.goog-te-gadget {
+  font-family: 'Outfit', sans-serif !important;
+  color: transparent !important;
+  font-size: 0 !important;
+}
+.goog-te-gadget .goog-te-combo {
+  padding: 0.4rem 0.75rem !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(255,255,255,0.2) !important;
+  background-color: var(--primary-navy-light) !important;
+  color: #ffffff !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  outline: none !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+.goog-te-gadget .goog-te-combo:hover {
+  background-color: var(--accent-teal) !important;
+  border-color: var(--accent-teal) !important;
+}
+.goog-te-banner-frame.skiptranslate {
+  display: none !important;
+}
+body {
+  top: 0px !important;
 }
