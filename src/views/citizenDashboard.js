@@ -302,12 +302,33 @@ export function renderCitizenDashboard(container, auth, user, onLogout) {
               </div>
 
               <div class="form-group">
-                <label class="form-label">District / Municipality</label>
-                <select class="select-input" required>
-                  <option value="Visakhapatnam" selected>Visakhapatnam</option>
-                  <option value="Vijayawada">Vijayawada</option>
-                  <option value="Guntur">Guntur</option>
-                  <option value="Tirupati">Tirupati</option>
+                <label class="form-label">Mandal / Region</label>
+                <select id="app-mandal" class="select-input" required>
+                  <option value="" disabled selected>-- Select Mandal --</option>
+                  <option value="Bheemunipatnam">Bheemunipatnam</option>
+                  <option value="Bheemili">Bheemili</option>
+                  <option value="Bowluvada">Bowluvada</option>
+                  <option value="Butchayyapeta">Butchayyapeta</option>
+                  <option value="Chodavaram">Chodavaram</option>
+                  <option value="Devarapalle">Devarapalle</option>
+                  <option value="Gajuwaka">Gajuwaka</option>
+                  <option value="Kotauratla">Kotauratla</option>
+                  <option value="Koyyuru">Koyyuru</option>
+                  <option value="Makavarapalem">Makavarapalem</option>
+                  <option value="Munagapaka">Munagapaka</option>
+                  <option value="Nakkapalle">Nakkapalle</option>
+                  <option value="Narsipatnam">Narsipatnam</option>
+                  <option value="Nathavaram">Nathavaram</option>
+                  <option value="Paderu">Paderu</option>
+                  <option value="Payakaraopeta">Payakaraopeta</option>
+                  <option value="Pendurthi">Pendurthi</option>
+                  <option value="Ravikamatham">Ravikamatham</option>
+                  <option value="Rambilli">Rambilli</option>
+                  <option value="Rolugunta">Rolugunta</option>
+                  <option value="S Rayavaram">S Rayavaram</option>
+                  <option value="Sabbavaram">Sabbavaram</option>
+                  <option value="Visakhapatnam Urban">Visakhapatnam Urban</option>
+                  <option value="Yelamanchali">Yelamanchali</option>
                 </select>
               </div>
             </div>
@@ -512,212 +533,286 @@ export function renderCitizenDashboard(container, auth, user, onLogout) {
       {
         id: 'income',
         title: 'Income Certificate',
+        subtitle: 'Financial Eligibility Proof',
+        icon: 'indian-rupee',
         color: '#f59e0b',
-        bgFrom: '#fffbeb',
-        bgTo: '#fef3c7',
-        border: '#fcd34d',
-        tabColor: '#f59e0b',
+        colorRgb: '245,158,11',
+        gradient: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+        lightBg: '#fffbeb',
         note: 'Required to prove annual household income for subsidy, scholarship, or welfare schemes.',
         docs: [
-          { name: 'Application Form', note: 'Duly filled & signed by applicant', required: true },
-          { name: 'Aadhaar Card Copy', note: 'Self-attested photocopy of original', required: true },
-          { name: 'Ration Card / Voter Card', note: 'Any one valid government-issued ID', required: true },
-          { name: 'Salary Slip / IT Returns', note: 'Last 3 months or last assessment year', required: true },
-          { name: 'Employer Certificate (if salaried)', note: 'From employer on letterhead', required: false },
-          { name: 'Bank Statement', note: 'Last 6 months (optional but recommended)', required: false },
+          { name: 'Application Form', note: 'Duly filled & signed by applicant', required: true, icon: 'file-text' },
+          { name: 'Aadhaar Card Copy', note: 'Self-attested photocopy of original', required: true, icon: 'credit-card' },
+          { name: 'Ration Card / Voter Card', note: 'Any one valid government-issued ID', required: true, icon: 'id-card' },
+          { name: 'Salary Slip / IT Returns', note: 'Last 3 months or last assessment year', required: true, icon: 'receipt' },
+          { name: 'Employer Certificate', note: 'From employer on letterhead (if salaried)', required: false, icon: 'building-2' },
+          { name: 'Bank Statement', note: 'Last 6 months (optional but recommended)', required: false, icon: 'landmark' },
         ]
       },
       {
         id: 'caste',
         title: 'Caste Certificate',
+        subtitle: 'Community Category Proof',
+        icon: 'users',
         color: '#10b981',
-        bgFrom: '#f0fdfa',
-        bgTo: '#ccfbf1',
-        border: '#6ee7b7',
-        tabColor: '#10b981',
+        colorRgb: '16,185,129',
+        gradient: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+        lightBg: '#f0fdfa',
         note: 'Certifies community/caste of applicant for reservations and government schemes.',
         docs: [
-          { name: 'Application Form', note: 'Duly filled with caste details', required: true },
-          { name: 'Aadhaar Card Copy', note: 'Self-attested photocopy of original', required: true },
-          { name: 'School TC / Certificate', note: 'With caste mentioned by the institution', required: true },
-          { name: "Parents' Caste Certificate", note: 'Or revenue records showing caste', required: true },
-          { name: 'Birth Certificate', note: 'To verify date of birth if TC unavailable', required: false },
-          { name: 'Affidavit / Declaration', note: 'Sworn statement before notary', required: false },
+          { name: 'Application Form', note: 'Duly filled with caste details', required: true, icon: 'file-text' },
+          { name: 'Aadhaar Card Copy', note: 'Self-attested photocopy of original', required: true, icon: 'credit-card' },
+          { name: 'School TC / Certificate', note: 'With caste mentioned by the institution', required: true, icon: 'graduation-cap' },
+          { name: "Parents' Caste Certificate", note: 'Or revenue records showing caste', required: true, icon: 'file-check' },
+          { name: 'Birth Certificate', note: 'To verify date of birth if TC unavailable', required: false, icon: 'calendar-heart' },
+          { name: 'Affidavit / Declaration', note: 'Sworn statement before notary', required: false, icon: 'scroll-text' },
         ]
       },
       {
         id: 'residence',
         title: 'Residence Certificate',
+        subtitle: 'Domicile Address Verification',
+        icon: 'home',
         color: '#3b82f6',
-        bgFrom: '#eff6ff',
-        bgTo: '#dbeafe',
-        border: '#93c5fd',
-        tabColor: '#3b82f6',
+        colorRgb: '59,130,246',
+        gradient: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
+        lightBg: '#eff6ff',
         note: 'Verifies that the applicant is a bonafide resident of the specified address for the stated years.',
         docs: [
-          { name: 'Application Form', note: 'With address and duration of stay', required: true },
-          { name: 'Aadhaar Card Copy', note: 'With current address as matching proof', required: true },
-          { name: 'Electricity Bill / Gas Bill', note: 'Current month utility bill at the address', required: true },
-          { name: 'Property Tax Receipt', note: 'Municipal tax payment proof', required: true },
-          { name: 'Tenancy / Rental Agreement', note: 'If renting — notarized agreement', required: false },
-          { name: 'Voter ID Card', note: 'With same address for added proof', required: false },
+          { name: 'Application Form', note: 'With address and duration of stay', required: true, icon: 'file-text' },
+          { name: 'Aadhaar Card Copy', note: 'With current address as matching proof', required: true, icon: 'credit-card' },
+          { name: 'Electricity Bill / Gas Bill', note: 'Current month utility bill at the address', required: true, icon: 'zap' },
+          { name: 'Property Tax Receipt', note: 'Municipal tax payment proof', required: true, icon: 'receipt' },
+          { name: 'Tenancy / Rental Agreement', note: 'If renting — notarized agreement', required: false, icon: 'file-signature' },
+          { name: 'Voter ID Card', note: 'With same address for added proof', required: false, icon: 'vote' },
         ]
       },
       {
         id: 'birth',
         title: 'Birth Certificate',
+        subtitle: 'Official Birth Registration',
+        icon: 'baby',
         color: '#8b5cf6',
-        bgFrom: '#faf5ff',
-        bgTo: '#ede9fe',
-        border: '#c4b5fd',
-        tabColor: '#8b5cf6',
+        colorRgb: '139,92,246',
+        gradient: 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)',
+        lightBg: '#faf5ff',
         note: 'Official record of birth date and place. Required for school admissions, passport, and legal matters.',
         docs: [
-          { name: 'Hospital Discharge Summary', note: 'Issued by hospital at time of birth', required: true },
-          { name: 'Application Form', note: 'Filled by parents or legal guardian', required: true },
-          { name: "Father's Aadhaar Card", note: 'Self-attested photocopy', required: true },
-          { name: "Mother's Aadhaar Card", note: 'Self-attested photocopy', required: true },
-          { name: 'Parental Declaration / Affidavit', note: 'Notarized if birth not registered at birth', required: false },
-          { name: 'Marriage Certificate of Parents', note: 'May be required in some cases', required: false },
+          { name: 'Hospital Discharge Summary', note: 'Issued by hospital at time of birth', required: true, icon: 'hospital' },
+          { name: 'Application Form', note: 'Filled by parents or legal guardian', required: true, icon: 'file-text' },
+          { name: "Father's Aadhaar Card", note: 'Self-attested photocopy', required: true, icon: 'user' },
+          { name: "Mother's Aadhaar Card", note: 'Self-attested photocopy', required: true, icon: 'user' },
+          { name: 'Parental Declaration / Affidavit', note: 'Notarized if birth not registered at birth', required: false, icon: 'scroll-text' },
+          { name: 'Marriage Certificate of Parents', note: 'May be required in some cases', required: false, icon: 'heart-handshake' },
         ]
       },
     ];
-
     return `
       <style>
-        .doc-tab-main { display: flex; flex-direction: column; gap: 1.5rem; }
-        .doc-folder-full {
-          background: #ffffff;
-          border: 1px solid #e2e8f0;
-          border-radius: 12px;
-          overflow: hidden;
-          box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-          transition: box-shadow 0.2s ease;
+        @keyframes docFadeSlide {
+          from { opacity: 0; transform: translateY(14px); }
+          to   { opacity: 1; transform: translateY(0); }
         }
-        .doc-folder-full:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
-        .doc-folder-header {
+        .doc-tab-main { display: flex; flex-direction: column; gap: 1.5rem; }
+        .doc-card-premium {
+          background: #ffffff;
+          border-radius: 18px;
+          overflow: hidden;
+          box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
+          animation: docFadeSlide 0.4s ease both;
+        }
+        .doc-card-premium:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 12px 32px rgba(0,0,0,0.11);
+        }
+        .doc-card-banner {
+          position: relative;
+          padding: 1.5rem 1.75rem 1.35rem;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: 1rem 1.5rem;
+          overflow: hidden;
           cursor: pointer;
           user-select: none;
-          transition: background 0.2s ease;
         }
-        .doc-folder-header:hover { background-color: #f8fafc; }
-        .doc-folder-header-left { display: flex; align-items: center; gap: 0.75rem; }
-        .doc-folder-icon-wrap {
-          width: 40px;
-          height: 40px;
-          border-radius: 8px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-        .doc-folder-meta { display: flex; flex-direction: column; }
-        .doc-folder-name { font-weight: 700; font-size: 1rem; color: var(--primary-navy); }
-        .doc-folder-subtitle { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.1rem; }
-        .doc-folder-chevron { transition: transform 0.25s ease; color: #94a3b8; }
-        .doc-folder-chevron.open { transform: rotate(180deg); }
-        .doc-folder-body {
-          border-top: 1px solid #e2e8f0;
-          padding: 1.25rem 1.5rem 1.5rem;
-          display: flex;
-          flex-direction: column;
-          gap: 0.75rem;
-          background-color: #fafafa;
-        }
-        .doc-note-box {
-          padding: 0.6rem 0.85rem;
-          border-radius: 6px;
-          font-size: 0.8rem;
-          color: #475569;
-          background-color: #f1f5f9;
-          border-left: 3px solid #cbd5e1;
-          margin-bottom: 0.25rem;
-        }
-        .doc-item {
-          display: flex;
-          align-items: flex-start;
-          gap: 0.75rem;
-          padding: 0.65rem 0.85rem;
-          border-radius: 8px;
-          background-color: #ffffff;
-          border: 1px solid #e2e8f0;
-          transition: all 0.15s ease;
-        }
-        .doc-item:hover { border-color: #94a3b8; background-color: #f8fafc; }
-        .doc-item-check {
-          width: 20px;
-          height: 20px;
+        .doc-card-banner::after {
+          content: '';
+          position: absolute;
+          top: -30px; right: -30px;
+          width: 120px; height: 120px;
           border-radius: 50%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-size: 0.65rem;
-          font-weight: 800;
-          flex-shrink: 0;
-          margin-top: 1px;
+          background: rgba(255,255,255,0.12);
+          pointer-events: none;
         }
-        .doc-item-info { display: flex; flex-direction: column; gap: 0.1rem; }
-        .doc-item-name { font-weight: 600; font-size: 0.85rem; color: var(--primary-navy); }
-        .doc-item-note { font-size: 0.75rem; color: var(--text-muted); }
-        .doc-optional-badge {
-          margin-left: auto;
+        .doc-banner-left { display: flex; align-items: center; gap: 1rem; }
+        .doc-banner-icon-circle {
+          width: 52px; height: 52px;
+          border-radius: 50%;
+          background: rgba(255,255,255,0.22);
+          display: flex; align-items: center; justify-content: center;
+          border: 2px solid rgba(255,255,255,0.35);
           flex-shrink: 0;
-          font-size: 0.65rem;
-          font-weight: 700;
-          padding: 0.15rem 0.45rem;
-          border-radius: 50px;
-          background-color: #f1f5f9;
-          color: #94a3b8;
-          border: 1px solid #cbd5e1;
-          align-self: center;
+        }
+        .doc-banner-text { display: flex; flex-direction: column; gap: 0.2rem; }
+        .doc-banner-title { font-size: 1.1rem; font-weight: 800; color: #ffffff; line-height: 1.2; }
+        .doc-banner-subtitle {
+          font-size: 0.72rem; font-weight: 600;
+          color: rgba(255,255,255,0.8);
+          text-transform: uppercase; letter-spacing: 0.6px;
+        }
+        .doc-banner-right { display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; }
+        .doc-banner-count-pill {
+          font-size: 0.72rem; font-weight: 700; color: #ffffff;
+          background: rgba(255,255,255,0.22);
+          padding: 0.25rem 0.65rem; border-radius: 50px;
+          border: 1px solid rgba(255,255,255,0.35);
+        }
+        .doc-banner-chevron { color: rgba(255,255,255,0.8); transition: transform 0.3s ease; }
+        .doc-banner-chevron.open { transform: rotate(180deg); }
+        .doc-progress-bar-wrap { height: 4px; }
+        .doc-progress-bar-fill { height: 100%; transition: width 0.6s ease; }
+        .doc-card-body {
+          padding: 1.5rem 1.75rem;
+          display: flex; flex-direction: column; gap: 1rem;
+          background: #ffffff;
+        }
+        .doc-purpose-strip {
+          display: flex; gap: 0.6rem; align-items: flex-start;
+          padding: 0.7rem 1rem; border-radius: 10px;
+          font-size: 0.82rem; color: #475569; line-height: 1.5;
+        }
+        .doc-grid {
+          display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+        }
+        .doc-chip {
+          display: flex; align-items: flex-start; gap: 0.7rem;
+          padding: 0.75rem 0.9rem; border-radius: 12px;
+          border: 1.5px solid #e2e8f0; background: #ffffff;
+          transition: all 0.18s ease; position: relative; overflow: hidden;
+        }
+        .doc-chip:hover {
+          border-color: var(--chip-color, #008080);
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+        }
+        .doc-chip-icon {
+          width: 34px; height: 34px; border-radius: 8px;
+          display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .doc-chip-body { display: flex; flex-direction: column; gap: 0.1rem; flex: 1; min-width: 0; }
+        .doc-chip-name { font-weight: 700; font-size: 0.82rem; color: #1e293b; line-height: 1.3; }
+        .doc-chip-note { font-size: 0.72rem; color: #64748b; line-height: 1.4; }
+        .doc-chip-badge {
+          position: absolute; top: 0.5rem; right: 0.5rem;
+          font-size: 0.58rem; font-weight: 800;
+          padding: 0.1rem 0.4rem; border-radius: 50px;
+          text-transform: uppercase; letter-spacing: 0.4px;
+        }
+        .doc-chip-badge.req {
+          background: rgba(var(--chip-rgb,0,128,128), 0.12);
+          color: var(--chip-color, #008080);
+          border: 1px solid rgba(var(--chip-rgb,0,128,128), 0.25);
+        }
+        .doc-chip-badge.opt {
+          background: #f1f5f9; color: #94a3b8; border: 1px solid #e2e8f0;
+        }
+        .doc-section-label {
+          display: flex; align-items: center; gap: 0.5rem;
+          font-size: 0.72rem; font-weight: 700;
+          text-transform: uppercase; letter-spacing: 0.5px; color: #94a3b8;
+          padding: 0 0.25rem;
+        }
+        .doc-section-label::after {
+          content: ''; flex: 1; height: 1px; background: #e2e8f0;
         }
       </style>
 
       <div class="dashboard-header">
         <div class="dashboard-title-group">
-          <h1>Document Requirement Folders</h1>
-          <p>Reference guide listing all documents required for each certificate type. Click a folder to expand.</p>
+          <h1>Document Requirement Guide</h1>
+          <p>Review all required and optional documents for each certificate type before applying.</p>
         </div>
       </div>
 
       <div class="doc-tab-main">
-        ${folders.map(folder => `
-          <div class="doc-folder-full">
-            <div class="doc-folder-header" id="folder-toggle-${folder.id}">
-              <div class="doc-folder-header-left">
-                <div class="doc-folder-icon-wrap" style="background: linear-gradient(135deg, ${folder.bgFrom}, ${folder.bgTo}); border: 1px solid ${folder.border};">
-                  <i data-lucide="folder-open" style="color: ${folder.color}; width:20px; height:20px;"></i>
+        ${folders.map((folder, idx) => {
+          const reqDocs = folder.docs.filter(d => d.required);
+          const optDocs = folder.docs.filter(d => !d.required);
+          const progress = Math.round((reqDocs.length / folder.docs.length) * 100);
+          return `
+          <div class="doc-card-premium" style="animation-delay:${idx * 0.08}s">
+            <div class="doc-card-banner" id="folder-toggle-${folder.id}" style="background:${folder.gradient}">
+              <div class="doc-banner-left">
+                <div class="doc-banner-icon-circle">
+                  <i data-lucide="${folder.icon}" style="width:26px;height:26px;color:#ffffff;"></i>
                 </div>
-                <div class="doc-folder-meta">
-                  <span class="doc-folder-name">${folder.title}</span>
-                  <span class="doc-folder-subtitle">${folder.docs.filter(d => d.required).length} required · ${folder.docs.filter(d => !d.required).length} optional</span>
+                <div class="doc-banner-text">
+                  <span class="doc-banner-title">${folder.title}</span>
+                  <span class="doc-banner-subtitle">${folder.subtitle}</span>
                 </div>
               </div>
-              <i data-lucide="chevron-down" class="doc-folder-chevron open" style="width:18px; height:18px;"></i>
+              <div class="doc-banner-right">
+                <span class="doc-banner-count-pill">${reqDocs.length} Required · ${optDocs.length} Optional</span>
+                <i data-lucide="chevron-down" class="doc-banner-chevron open" style="width:18px;height:18px;"></i>
+              </div>
             </div>
 
-            <div class="doc-folder-body" id="folder-body-${folder.id}">
-              <p class="doc-note-box"><strong>ℹ️ Purpose:</strong> ${folder.note}</p>
-              ${folder.docs.map(doc => `
-                <div class="doc-item">
-                  <div class="doc-item-check" style="background-color: ${
-                    doc.required ? `${folder.color}1a` : '#f1f5f9'
-                  }; color: ${doc.required ? folder.color : '#94a3b8'}; border: 1.5px solid ${doc.required ? folder.color : '#cbd5e1'};">
-                    ${doc.required ? '✓' : '○'}
-                  </div>
-                  <div class="doc-item-info">
-                    <span class="doc-item-name">${doc.name}</span>
-                    <span class="doc-item-note">${doc.note}</span>
-                  </div>
-                  ${!doc.required ? '<span class="doc-optional-badge">Optional</span>' : ''}
+            <div class="doc-progress-bar-wrap" style="background:rgba(${folder.colorRgb},0.15)">
+              <div class="doc-progress-bar-fill" style="width:${progress}%;background:${folder.color};"></div>
+            </div>
+
+            <div class="doc-card-body" id="folder-body-${folder.id}">
+              <div class="doc-purpose-strip" style="background:rgba(${folder.colorRgb},0.07);border-left:3px solid ${folder.color};">
+                <i data-lucide="info" style="width:15px;height:15px;color:${folder.color};flex-shrink:0;margin-top:1px;"></i>
+                <span>${folder.note}</span>
+              </div>
+
+              ${reqDocs.length > 0 ? `
+                <div class="doc-section-label">
+                  <i data-lucide="shield-check" style="width:12px;height:12px;color:${folder.color};"></i>
+                  Mandatory Documents
                 </div>
-              `).join('')}
+                <div class="doc-grid">
+                  ${reqDocs.map(doc => `
+                    <div class="doc-chip" style="--chip-color:${folder.color};--chip-rgb:${folder.colorRgb};">
+                      <div class="doc-chip-icon" style="background:rgba(${folder.colorRgb},0.1);">
+                        <i data-lucide="${doc.icon}" style="width:16px;height:16px;color:${folder.color};"></i>
+                      </div>
+                      <div class="doc-chip-body">
+                        <span class="doc-chip-name">${doc.name}</span>
+                        <span class="doc-chip-note">${doc.note}</span>
+                      </div>
+                      <span class="doc-chip-badge req" style="--chip-color:${folder.color};--chip-rgb:${folder.colorRgb};">Required</span>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              ${optDocs.length > 0 ? `
+                <div class="doc-section-label">
+                  <i data-lucide="circle-dashed" style="width:12px;height:12px;color:#94a3b8;"></i>
+                  Optional / Supporting
+                </div>
+                <div class="doc-grid">
+                  ${optDocs.map(doc => `
+                    <div class="doc-chip" style="--chip-color:#94a3b8;--chip-rgb:148,163,184;">
+                      <div class="doc-chip-icon" style="background:#f1f5f9;">
+                        <i data-lucide="${doc.icon}" style="width:16px;height:16px;color:#64748b;"></i>
+                      </div>
+                      <div class="doc-chip-body">
+                        <span class="doc-chip-name">${doc.name}</span>
+                        <span class="doc-chip-note">${doc.note}</span>
+                      </div>
+                      <span class="doc-chip-badge opt">Optional</span>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
             </div>
           </div>
-        `).join('')}
+          `;
+        }).join('')}
       </div>
     `;
   }
@@ -788,7 +883,7 @@ export function renderCitizenDashboard(container, auth, user, onLogout) {
     ['income','caste','residence','birth'].forEach(id => {
       const toggle = document.getElementById(`folder-toggle-${id}`);
       const body = document.getElementById(`folder-body-${id}`);
-      const chevron = toggle?.querySelector('.doc-folder-chevron');
+      const chevron = toggle?.querySelector('.doc-banner-chevron');
       if (toggle && body) {
         toggle.addEventListener('click', () => {
           const isOpen = body.style.display !== 'none';
@@ -910,10 +1005,16 @@ export function renderCitizenDashboard(container, auth, user, onLogout) {
       e.preventDefault();
       const name = document.getElementById('app-fullname').value.trim();
       const certType = document.getElementById('app-certtype').value;
+      const mandal = document.getElementById('app-mandal').value;
       const docname = document.getElementById('uploaded-filename').innerText || "proof_document.pdf";
 
-      const newApp = addApplication(user.email, name, certType, [docname]);
-      alert(`Application submitted successfully!\nReference ID: ${newApp.id}\nVerification processes have been scheduled.`);
+      if (!mandal) {
+        alert('Please select your Mandal / Region before submitting.');
+        return;
+      }
+
+      const newApp = addApplication(user.email, name, certType, [docname], mandal);
+      alert(`Application submitted successfully!\nReference ID: ${newApp.id}\nMandal: ${mandal}\nVerification processes have been scheduled.`);
       activeTab = 'dashboard';
       render();
     });

@@ -1,41 +1,79 @@
 export function renderHome(container) {
   container.innerHTML = `
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <div class="container grid grid-cols-2 gap-8 items-center">
-        <div class="animate-fade-in-up">
-          <div class="hero-badge">
-            <span></span> Smart. Transparent. Efficient.
+    <!-- Hero Section - Matching reference design -->
+    <section class="hero-section-v2">
+      <!-- World map background overlay -->
+      <div class="hero-bg-map"></div>
+      <!-- Gold diagonal accent strips -->
+      <div class="hero-gold-strip hero-gold-strip-1"></div>
+      <div class="hero-gold-strip hero-gold-strip-2"></div>
+
+      <div class="hero-inner container">
+        <!-- LEFT: Text Content -->
+        <div class="hero-left animate-fade-in-up">
+          <div class="hero-badge-v2">
+            <span class="hero-badge-dot"></span>
+            Smart. Transparent. Efficient.
+            <i data-lucide="activity" class="hero-badge-icon"></i>
           </div>
-          <h1 class="hero-title">Smart Certificate Issuance & Monitoring System</h1>
-          <p class="hero-description">
-            A unified, secure platform for real-time monitoring, intelligent resource allocation, demand prediction, and seamless certificate services for citizens and administrators.
-          </p>
-          <div class="hero-ctas">
-            <a href="#/citizen-auth" class="btn btn-teal btn-lg" style="padding: 0.85rem 2rem; font-size: 1rem; border-radius: 8px;">
+
+          <h1 class="hero-title-v2">
+            Smart Certificate<br>Issuance &amp; Monitoring<br>System
+          </h1>
+
+          <div class="hero-feature-badges">
+            <span class="hero-feat-badge">
+              <span class="feat-dot feat-dot-green"></span>
+              <i data-lucide="trending-up"></i> Smart
+            </span>
+            <span class="hero-feat-badge">
+              <span class="feat-dot feat-dot-blue"></span>
+              <i data-lucide="shield"></i> Transparent
+            </span>
+            <span class="hero-feat-badge">
+              <span class="feat-dot feat-dot-teal"></span>
+              <i data-lucide="check"></i> Efficient
+            </span>
+          </div>
+
+          <div class="hero-ctas-v2">
+            <a href="#/citizen-auth" class="btn-hero-primary" id="hero-citizen-btn">
               <i data-lucide="users"></i> Citizen Portal
             </a>
-            <a href="#/admin-login" class="btn btn-outline-teal btn-lg" style="padding: 0.85rem 2rem; font-size: 1rem; border-radius: 8px;">
+            <a href="#/admin-login" class="btn-hero-outline" id="hero-admin-btn">
               <i data-lucide="shield-check"></i> Admin Dashboard
             </a>
           </div>
         </div>
-        
-        <div class="hero-image-wrapper animate-fade-in" style="animation-delay: 0.2s;">
-          <img src="/src/assets/hero_illustration.png" alt="Digital Governance Mockup" class="hero-main-img">
-          
-          <!-- Floating glassmorphism tags matching the reference layout -->
-          <div class="floating-tag tag-1">
-            <i data-lucide="map-pin"></i>
-            <span>Application Tracking</span>
-          </div>
-          <div class="floating-tag tag-2">
-            <i data-lucide="activity"></i>
-            <span>Real-time Monitoring</span>
-          </div>
-          <div class="floating-tag tag-3">
-            <i data-lucide="lock"></i>
-            <span>Secure & Transparent</span>
+
+        <!-- RIGHT: Device Mockup + Floating Cards -->
+        <div class="hero-right animate-fade-in" style="animation-delay:0.2s;">
+          <div class="hero-devices-wrapper">
+            <img src="/src/assets/hero_illustration.png" alt="CertiFlow Dashboard on Devices" class="hero-devices-img">
+
+            <!-- Floating Card: Application Tracking (top) -->
+            <div class="hero-float-card hero-float-top">
+              <div class="hero-float-icon">
+                <i data-lucide="compass"></i>
+              </div>
+              <span>Application Tracking</span>
+            </div>
+
+            <!-- Floating Card: Real-time Monitoring (right) -->
+            <div class="hero-float-card hero-float-right">
+              <div class="hero-float-icon hero-float-icon-pulse">
+                <i data-lucide="activity"></i>
+              </div>
+              <span>Real-time Monitoring</span>
+            </div>
+
+            <!-- Floating Card: Secure & Transparent (bottom) -->
+            <div class="hero-float-card hero-float-bottom">
+              <div class="hero-float-icon">
+                <i data-lucide="lock"></i>
+              </div>
+              <span>Secure &amp; Transparent</span>
+            </div>
           </div>
         </div>
       </div>
@@ -72,7 +110,7 @@ export function renderHome(container) {
           <div class="subfeature-card">
             <div class="subfeature-icon"><i data-lucide="shield-alert"></i></div>
             <div>
-              <h4 class="subfeature-title">Secure & Reliable</h4>
+              <h4 class="subfeature-title">Secure &amp; Reliable</h4>
               <p class="subfeature-desc">Advanced data encryption and privacy preservation protocols.</p>
             </div>
           </div>
@@ -187,7 +225,7 @@ export function renderHome(container) {
       <div class="container grid grid-cols-2 gap-8 items-start">
         <div>
           <span class="section-subtitle">Reach Us</span>
-          <h2 class="section-title" style="margin-bottom: 1.5rem;">Citizen Helpdesk & Information</h2>
+          <h2 class="section-title" style="margin-bottom: 1.5rem;">Citizen Helpdesk &amp; Information</h2>
           <p class="text-muted" style="margin-bottom: 2rem; line-height: 1.6;">
             Have questions about certificate validation, submission documents, or pending status? Get in touch with our district support centers.
           </p>
@@ -203,7 +241,7 @@ export function renderHome(container) {
             <h4 style="margin-bottom: 0.5rem; font-size: 1.1rem; color: var(--primary-navy);">Regional Head Office</h4>
             <p class="text-muted" style="display: flex; align-items: flex-start; gap: 0.5rem; line-height: 1.5;">
               <i data-lucide="map-pin" style="color: var(--accent-teal); width: 16px; margin-top: 0.2rem;"></i> 
-              IT & Communications Department,<br>
+              IT &amp; Communications Department,<br>
               4th Floor, APIIC Towers, Visakhapatnam,<br>
               Andhra Pradesh - 530003
             </p>

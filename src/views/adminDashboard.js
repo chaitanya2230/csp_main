@@ -1342,6 +1342,7 @@ export function renderAdminDashboard(container, auth, user, onLogout) {
       `;
     }
 
+    const apps = getApplications();
     const appMandal = getMandalForApp(selectedApp.id, apps);
     let completedCount = 0;
     if (selectedApp.status === 'Approved') {
@@ -1351,17 +1352,22 @@ export function renderAdminDashboard(container, auth, user, onLogout) {
     } else if (selectedApp.status === 'Under Review') {
       completedCount = 3;
     } else {
-      completedCount = 2; // Submitted -> Verification Pending
+      completedCount = 2;
     }
+
+    const statusColor = selectedApp.status === 'Approved' ? '#10b981'
+      : selectedApp.status === 'Rejected' ? '#ef4444'
+      : selectedApp.status === 'Under Review' ? '#0ea5e9'
+      : '#f59e0b';
 
     return `
       <div class="drawer-header">
-        <h3>Application Reference: ${selectedApp.id}</h3>
+        <h3>Application Review</h3>
         <button class="drawer-close" id="btn-close-drawer">&times;</button>
       </div>
 
       ${selectedApp.status === 'Rejected' ? `
-        <div style="background-color: rgba(239, 68, 68, 0.08); border-left: 4px solid #ef4444; padding: 1rem; border-radius: 6px; display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.5rem;">
+        <div style="background-color: rgba(239,68,68,0.08); border-left: 4px solid #ef4444; padding: 1rem; border-radius: 6px; display:flex; flex-direction:column; gap:0.25rem;">
           <span style="font-size:0.75rem; text-transform:uppercase; color:#ef4444; font-weight:700; display:flex; align-items:center; gap:0.35rem;">
             <i data-lucide="x-circle" style="width:14px; height:14px;"></i> Rejection Reason
           </span>
@@ -1369,82 +1375,128 @@ export function renderAdminDashboard(container, auth, user, onLogout) {
         </div>
       ` : ''}
 
-      <div style="display:flex; flex-direction:column; gap:0.5rem; background-color:#f8fafc; padding:1rem; border-radius:8px; border:1px solid #e2e8f0;">
-        <span style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:700;">Applicant Details</span>
-        <h4 style="margin:0.25rem 0 0 0; font-size:1.1rem; color:#061c33;">${selectedApp.applicantName}</h4>
-        <span style="font-size:0.85rem; color:#475569;">Email: ${selectedApp.applicantEmail}</span>
-        <span style="font-size:0.85rem; color:#475569;">Mandal: ${appMandal}</span>
-      </div>
-
-      <div style="display:flex; flex-direction:column; gap:0.5rem;">
-        <span style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:700;">Certificate Type</span>
-        <div style="font-weight:600; color:#0ea5e9; font-size:0.95rem;">${selectedApp.certificateType}</div>
-      </div>
-
-      <div style="display:flex; flex-direction:column; gap:0.5rem;">
-        <span style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:700;">Uploaded Evidentiary Proofs</span>
-        <div style="display:flex; flex-direction:column; gap:0.35rem;">
-          ${selectedApp.documents.map(doc => `
-            <a href="#" class="btn btn-secondary btn-sm" style="justify-content:flex-start; text-align:left; color:#334155; font-size:0.8rem; background-color:#f1f5f9; border-color:#cbd5e1; pointer-events:none;">
-              <i data-lucide="file" style="width:14px; height:14px;"></i> ${doc} (Click to View)
-            </a>
-          `).join('')}
+      <!-- Application Raw Data Card -->
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; overflow:hidden;">
+        <div style="background:#061c33; padding:0.75rem 1rem; display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-family:monospace; font-size:0.9rem; font-weight:700; color:#ffffff; letter-spacing:0.5px;">${selectedApp.id}</span>
+          <span style="font-size:0.72rem; font-weight:700; padding:0.2rem 0.65rem; border-radius:50px; background:${statusColor}20; color:${statusColor}; border:1px solid ${statusColor}40;">${selectedApp.status}</span>
+        </div>
+        <div style="padding:1rem; display:flex; flex-direction:column; gap:0.65rem;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+            <div>
+              <div style="font-size:0.7rem; text-transform:uppercase; color:#94a3b8; font-weight:700; margin-bottom:0.15rem;">Applicant Name</div>
+              <div style="font-size:0.9rem; font-weight:700; color:#061c33;">${selectedApp.applicantName}</div>
+            </div>
+            <div>
+              <div style="font-size:0.7rem; text-transform:uppercase; color:#94a3b8; font-weight:700; margin-bottom:0.15rem;">Certificate Type</div>
+              <div style="font-size:0.9rem; font-weight:600; color:#0ea5e9;">${selectedApp.certificateType}</div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+            <div>
+              <div style="font-size:0.7rem; text-transform:uppercase; color:#94a3b8; font-weight:700; margin-bottom:0.15rem;">Email Address</div>
+              <div style="font-size:0.82rem; color:#334155; word-break:break-all;">${selectedApp.applicantEmail}</div>
+            </div>
+            <div>
+              <div style="font-size:0.7rem; text-transform:uppercase; color:#94a3b8; font-weight:700; margin-bottom:0.15rem;">Mandal / Region</div>
+              <div style="font-size:0.82rem; font-weight:600; color:#334155;">${appMandal}</div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+            <div>
+              <div style="font-size:0.7rem; text-transform:uppercase; color:#94a3b8; font-weight:700; margin-bottom:0.15rem;">Submission Date</div>
+              <div style="font-size:0.82rem; color:#334155;">${selectedApp.dateSubmitted}</div>
+            </div>
+            <div>
+              <div style="font-size:0.7rem; text-transform:uppercase; color:#94a3b8; font-weight:700; margin-bottom:0.15rem;">Annual Income</div>
+              <div style="font-size:0.82rem; font-weight:600; color:#334155;">₹${selectedApp.annualIncome ? Number(selectedApp.annualIncome).toLocaleString('en-IN') : 'N/A'}</div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:0.7rem; text-transform:uppercase; color:#94a3b8; font-weight:700; margin-bottom:0.35rem;">Uploaded Documents</div>
+            <div style="display:flex; flex-direction:column; gap:0.25rem;">
+              ${(selectedApp.documents || []).map(doc => `
+                <div style="display:flex; align-items:center; gap:0.5rem; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; padding:0.4rem 0.65rem; font-size:0.8rem; color:#475569;">
+                  <i data-lucide="file-text" style="width:13px; height:13px; color:#008080; flex-shrink:0;"></i>
+                  ${doc}
+                </div>
+              `).join('')}
+            </div>
+          </div>
         </div>
       </div>
 
-      <div style="display:flex; flex-direction:column; gap:0.75rem;">
-        <span style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:700;">Application Status Timeline</span>
-        <div style="display:flex; flex-direction:column; margin-top:0.25rem;">
+      <!-- Status Timeline -->
+      <div>
+        <div style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:700; margin-bottom:0.75rem;">Processing Timeline</div>
+        <div style="display:flex; flex-direction:column;">
           <div class="timeline-step completed">
             <div class="timeline-dot"></div>
             <div class="timeline-info">
-              <span class="timeline-title">Submitted</span>
-              <span class="timeline-date">${selectedApp.timeline[0].date || selectedApp.dateSubmitted}</span>
+              <span class="timeline-title">Submitted by Citizen</span>
+              <span class="timeline-date">${selectedApp.timeline[0]?.date || selectedApp.dateSubmitted}</span>
             </div>
           </div>
           <div class="timeline-step ${completedCount >= 2 ? 'completed' : ''}">
             <div class="timeline-dot"></div>
             <div class="timeline-info">
               <span class="timeline-title">Verification Pending</span>
-              <span class="timeline-date">${selectedApp.timeline[1].date || 'Pending'}</span>
+              <span class="timeline-date">${selectedApp.timeline[1]?.date || 'Pending'}</span>
             </div>
           </div>
           <div class="timeline-step ${completedCount >= 3 ? 'completed' : ''}">
             <div class="timeline-dot"></div>
             <div class="timeline-info">
               <span class="timeline-title">Under Review</span>
-              <span class="timeline-date">${selectedApp.timeline[2].date || 'Awaiting'}</span>
+              <span class="timeline-date">${selectedApp.timeline[2]?.date || 'Awaiting'}</span>
             </div>
           </div>
-          <div class="timeline-step ${completedCount === 4 ? 'completed' : ''} ${selectedApp.status === 'Rejected' ? 'rejected-step' : ''}">
+          <div class="timeline-step ${completedCount === 4 ? 'completed' : ''}" style="${selectedApp.status === 'Rejected' ? 'color:#ef4444;' : ''}">
             <div class="timeline-dot" style="${selectedApp.status === 'Rejected' ? 'background-color:#ef4444; outline-color:#ef4444;' : ''}"></div>
             <div class="timeline-info">
-              <span class="timeline-title" style="${selectedApp.status === 'Rejected' ? 'color:#ef4444; font-weight:700;' : ''}">${selectedApp.status === 'Rejected' ? 'Rejected' : 'Issued & Signed'}</span>
-              <span class="timeline-date">${selectedApp.timeline[3].date || 'Awaiting Action'}</span>
+              <span class="timeline-title" style="${selectedApp.status === 'Rejected' ? 'color:#ef4444; font-weight:700;' : ''}">${selectedApp.status === 'Rejected' ? 'Rejected' : 'Issued & Digitally Signed'}</span>
+              <span class="timeline-date">${selectedApp.timeline[3]?.date || 'Awaiting Action'}</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Action Panel Form -->
-      <div style="border-top: 1px solid #e2e8f0; padding-top:1.5rem; display:flex; flex-direction:column; gap:1rem; margin-top:auto;">
-        <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label">Official Evaluation / Remarks</label>
-          <textarea id="drawer-remarks" class="filter-input" style="width:100%; min-height:80px; resize:vertical; padding:0.5rem 0.75rem;" placeholder="Provide detailed remarks context...">${selectedApp.remarks || ''}</textarea>
+      <!-- Admin Review Section -->
+      <div style="border-top:1px solid #e2e8f0; padding-top:1.25rem; display:flex; flex-direction:column; gap:1rem; margin-top:auto;">
+        <div>
+          <label style="font-size:0.75rem; text-transform:uppercase; color:#064c33; font-weight:700; display:flex; align-items:center; gap:0.4rem; margin-bottom:0.5rem;">
+            <i data-lucide="message-square" style="width:14px; height:14px; color:#008080;"></i>
+            Your Review / Official Remarks
+          </label>
+          <textarea id="drawer-remarks"
+            style="width:100%; min-height:90px; resize:vertical; padding:0.65rem 0.85rem; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.875rem; outline:none; font-family:inherit; transition:border-color 0.2s; line-height:1.5;"
+            placeholder="Write your review about this application — e.g. Documents verified, income consistent with records, recommend approval..."
+            onfocus="this.style.borderColor='#008080'"
+            onblur="this.style.borderColor='#cbd5e1'"
+          >${selectedApp.remarks || ''}</textarea>
+          <p style="font-size:0.72rem; color:#94a3b8; margin:0.25rem 0 0 0;">Your remarks will be attached to this application record permanently.</p>
         </div>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
-          <button class="btn btn-secondary btn-sm" id="btn-drawer-review" style="border-color:#cbd5e1; color:#0f172a;"><i data-lucide="eye"></i> Mark Under Review</button>
-          <button class="btn btn-outline-teal btn-sm" id="btn-drawer-reset" style="color:#0ea5e9; border-color:#0ea5e9;"><i data-lucide="refresh-cw"></i> Reset to Pending</button>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem;">
+          <button class="btn btn-secondary btn-sm" id="btn-drawer-review" style="border-color:#cbd5e1; color:#0f172a;">
+            <i data-lucide="eye"></i> Mark Under Review
+          </button>
+          <button class="btn btn-outline-teal btn-sm" id="btn-drawer-reset" style="color:#0ea5e9; border-color:#0ea5e9;">
+            <i data-lucide="refresh-cw"></i> Reset to Pending
+          </button>
         </div>
-
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
-          <button class="btn btn-secondary btn-sm" id="btn-drawer-reject" style="background-color:#ef4444; color:#ffffff; border:none;"><i data-lucide="x-circle"></i> Reject Application</button>
-          <button class="btn btn-teal btn-sm" id="btn-drawer-approve"><i data-lucide="check-circle-2"></i> Approve & Sign</button>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem;">
+          <button class="btn btn-sm" id="btn-drawer-reject" style="background:#ef4444; color:#ffffff; border:none; display:inline-flex; align-items:center; justify-content:center; gap:0.4rem; font-weight:600; border-radius:8px; padding:0.65rem 0.75rem; cursor:pointer; transition:background 0.2s;" onmouseover="this.style.background='#dc2626'" onmouseout="this.style.background='#ef4444'">
+            <i data-lucide="x-circle"></i> Reject
+          </button>
+          <button class="btn btn-teal btn-sm" id="btn-drawer-approve" style="font-weight:600;">
+            <i data-lucide="check-circle-2"></i> Approve & Sign
+          </button>
         </div>
       </div>
     `;
   }
+
 
   // Export full applications list to a CSV spreadsheet in-browser
   function exportDatabaseCSV() {
@@ -1694,7 +1746,7 @@ This is an official administrative copy prepared for internal monitoring.
     document.querySelectorAll('.btn-staff-dec').forEach(btn => {
       btn.addEventListener('click', () => {
         const mandalName = btn.getAttribute('data-mandal');
-        const staff = getMandalStaff(apps);
+        const staff = getMandalStaff(getApplications());
         const item = staff.find(m => m.name === mandalName);
         if (item && item.staff > 0) {
           item.staff--;
@@ -1708,7 +1760,7 @@ This is an official administrative copy prepared for internal monitoring.
     document.querySelectorAll('.btn-staff-inc').forEach(btn => {
       btn.addEventListener('click', () => {
         const mandalName = btn.getAttribute('data-mandal');
-        const staff = getMandalStaff(apps);
+        const staff = getMandalStaff(getApplications());
         const item = staff.find(m => m.name === mandalName);
         if (item) {
           item.staff++;
@@ -1723,15 +1775,22 @@ This is an official administrative copy prepared for internal monitoring.
     document.querySelectorAll('.btn-reallocate-optim').forEach(btn => {
       btn.addEventListener('click', () => {
         const mandalName = btn.getAttribute('data-mandal');
-        const staff = getMandalStaff(apps);
+        const currentApps = getApplications();
+        const staff = getMandalStaff(currentApps);
+        // Recount applications for this mandal from fresh data
+        staff.forEach(m => { m.applications = 0; });
+        currentApps.forEach(app => {
+          const mandalEntry = staff.find(m => m.name === (app.place || 'Unknown'));
+          if (mandalEntry) mandalEntry.applications++;
+        });
         const item = staff.find(m => m.name === mandalName);
         if (item) {
-          // Calculate an optimal count based on applications: 1 staff per 2 applications (minimum 3 staff)
+          // 1 staff per 1.25 applications, minimum 3 staff
           const targetStaff = Math.max(3, Math.ceil(item.applications / 1.25));
           item.staff = targetStaff;
           saveMandalStaff(staff);
           render();
-          showToast(`Resource optimization completed for ${mandalName}!`);
+          showToast(`Resource optimization completed for ${mandalName}! Allocated ${targetStaff} staff officers.`);
         }
       });
     });
@@ -1740,13 +1799,13 @@ This is an official administrative copy prepared for internal monitoring.
     document.querySelectorAll('.btn-dispatch-support').forEach(btn => {
       btn.addEventListener('click', () => {
         const mandalName = btn.getAttribute('data-mandal');
-        const staff = getMandalStaff(apps);
+        const staff = getMandalStaff(getApplications());
         const item = staff.find(m => m.name === mandalName);
         if (item) {
           item.staff += 2; // allocate 2 extra officers
           saveMandalStaff(staff);
           render();
-          showToast(`Dispatched 2 emergency verification officers to ${mandalName}!`);
+          showToast(`Dispatched 2 emergency verification officers to ${mandalName}! New total: ${item.staff} staff.`);
         }
       });
     });

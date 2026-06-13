@@ -144,10 +144,10 @@ function updateHeaderActions() {
         <a href="#/admin-dashboard" class="nav-link" data-route="resources">Infrastructure</a>
       `;
       actionsContainer.innerHTML = `
-        <span style="font-size:0.85rem; font-weight:600; color:#ffffff; background-color: var(--primary-navy-light); padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1);">
+        <span class="admin-mode-tag">
           <i data-lucide="shield-check" style="width:14px; height:14px; display:inline-block; vertical-align:middle; margin-right:4px;"></i> Admin Mode
         </span>
-        <button class="btn btn-secondary" id="btn-header-logout" style="border-color: rgba(255,255,255,0.2);">
+        <button class="btn btn-header-secondary" id="btn-header-logout">
           <i data-lucide="log-out"></i> Log Out
         </button>
       `;
@@ -159,10 +159,10 @@ function updateHeaderActions() {
         <a href="#/citizen-dashboard" class="nav-link" data-route="track">Track Applications</a>
       `;
       actionsContainer.innerHTML = `
-        <a href="#/citizen-dashboard" class="btn btn-secondary" style="border-color: rgba(255,255,255,0.2);">
+        <a href="#/citizen-dashboard" class="btn btn-header-secondary">
           <i data-lucide="user"></i> Portal Overview
         </a>
-        <button class="btn btn-secondary" id="btn-header-logout" style="border-color: rgba(255,255,255,0.2);">
+        <button class="btn btn-header-secondary" id="btn-header-logout">
           <i data-lucide="log-out"></i> Log Out
         </button>
       `;
@@ -178,10 +178,10 @@ function updateHeaderActions() {
       <a href="#/contact" class="nav-link" data-route="contact">Contact</a>
     `;
     actionsContainer.innerHTML = `
-      <a href="#/citizen-auth" class="btn btn-secondary" id="nav-btn-citizen">
+      <a href="#/citizen-auth" class="btn btn-header-secondary" id="nav-btn-citizen">
         <i data-lucide="user"></i> Citizen Login
       </a>
-      <a href="#/admin-login" class="btn btn-outline-teal" id="nav-btn-admin" style="color: #ffffff; border-color: rgba(255,255,255,0.4)">
+      <a href="#/admin-login" class="btn btn-header-outline" id="nav-btn-admin">
         <i data-lucide="shield-check"></i> Admin Login
       </a>
     `;
@@ -202,6 +202,7 @@ function handleLoginSuccess(role) {
 async function handleLogout() {
   try {
     await signOut(auth);
+    localStorage.removeItem('certiflow_session');
     currentUser = null;
     userRole = null;
     window.location.hash = '#/';

@@ -315,7 +315,7 @@ export function getApplicationsByUser(email) {
   return getApplications().filter(app => app.applicantEmail.toLowerCase() === email.toLowerCase());
 }
 
-export function addApplication(email, name, certType, docs = ["uploaded_proof.pdf"]) {
+export function addApplication(email, name, certType, docs = ["uploaded_proof.pdf"], place = "Unknown") {
   const apps = getApplications();
   const id = "CF-" + Math.floor(100000 + Math.random() * 900000);
   const now = new Date();
@@ -330,6 +330,7 @@ export function addApplication(email, name, certType, docs = ["uploaded_proof.pd
     dateSubmitted: dateStr,
     status: "Pending",
     remarks: "",
+    place: place,
     documents: docs,
     timeline: [
       { step: "Submitted", date: `${dateStr} ${timeStr}`, completed: true },
