@@ -16,7 +16,7 @@ export function renderCitizenAuth(container, auth, onLoginSuccess) {
         <div class="auth-page-wrapper animate-fade-in">
           <div class="auth-card">
             <div class="auth-card-header">
-              <img src="/src/assets/emblem.svg" alt="Emblem" class="gov-emblem" style="width: 50px; height: 50px; margin: 0 auto 0.5rem; filter: brightness(0) invert(1);">
+              <img src="/assets/emblem.svg" alt="Emblem" class="gov-emblem" style="width: 50px; height: 50px; margin: 0 auto 0.5rem; filter: brightness(0) invert(1);">
               <h2>Citizen Portal</h2>
               <p>Secure login to access digital certificate services</p>
             </div>
@@ -84,7 +84,7 @@ export function renderCitizenAuth(container, auth, onLoginSuccess) {
         <div class="auth-page-wrapper animate-fade-in">
           <div class="auth-card">
             <div class="auth-card-header">
-              <img src="/src/assets/emblem.svg" alt="Emblem" class="gov-emblem" style="width: 50px; height: 50px; margin: 0 auto 0.5rem; filter: brightness(0) invert(1);">
+              <img src="/assets/emblem.svg" alt="Emblem" class="gov-emblem" style="width: 50px; height: 50px; margin: 0 auto 0.5rem; filter: brightness(0) invert(1);">
               <h2>Citizen Registration</h2>
               <p>Create a secure account to apply for certificates online</p>
             </div>
@@ -144,7 +144,7 @@ export function renderCitizenAuth(container, auth, onLoginSuccess) {
         <div class="auth-page-wrapper animate-fade-in">
           <div class="auth-card">
             <div class="auth-card-header">
-              <img src="/src/assets/emblem.svg" alt="Emblem" class="gov-emblem" style="width: 50px; height: 50px; margin: 0 auto 0.5rem; filter: brightness(0) invert(1);">
+              <img src="/assets/emblem.svg" alt="Emblem" class="gov-emblem" style="width: 50px; height: 50px; margin: 0 auto 0.5rem; filter: brightness(0) invert(1);">
               <h2>Reset Password</h2>
               <p>Enter your email to receive a password reset link</p>
             </div>
@@ -367,7 +367,7 @@ export function renderAdminAuth(container, auth, onLoginSuccess) {
       <div class="auth-page-wrapper animate-fade-in">
         <div class="auth-card">
           <div class="auth-card-header" style="background-color: var(--primary-navy-dark);">
-            <img src="/src/assets/emblem.svg" alt="Emblem" class="gov-emblem" style="width: 50px; height: 50px; margin: 0 auto 0.5rem; filter: brightness(0) invert(1);">
+            <img src="/assets/emblem.svg" alt="Emblem" class="gov-emblem" style="width: 50px; height: 50px; margin: 0 auto 0.5rem; filter: brightness(0) invert(1);">
             <h2>Administrator Login</h2>
             <p>Access administration controls and workflow monitoring</p>
           </div>

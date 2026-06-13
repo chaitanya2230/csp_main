@@ -49,7 +49,7 @@ export function renderHome(container) {
         <!-- RIGHT: Device Mockup + Floating Cards -->
         <div class="hero-right animate-fade-in" style="animation-delay:0.2s;">
           <div class="hero-devices-wrapper">
-            <img src="/src/assets/hero_illustration.png" alt="CertiFlow Dashboard on Devices" class="hero-devices-img">
+            <img src="/assets/hero_illustration.png" alt="CertiFlow Dashboard on Devices" class="hero-devices-img">
 
             <!-- Floating Card: Application Tracking (top) -->
             <div class="hero-float-card hero-float-top">

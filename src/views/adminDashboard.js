@@ -739,7 +739,7 @@ export function renderAdminDashboard(container, auth, user, onLogout) {
         <aside class="admin-sidebar">
           <div class="admin-sidebar-top">
             <div class="admin-logo-wrapper">
-              <img src="/src/assets/emblem.svg" alt="Emblem" style="width: 36px; height: 36px; filter: brightness(0) invert(1);">
+              <img src="/assets/emblem.svg" alt="Emblem" style="width: 36px; height: 36px; filter: brightness(0) invert(1);">
               <span class="admin-logo-text">Certi<span>Flow</span></span>
             </div>
 
